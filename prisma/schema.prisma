@@ -1,0 +1,117 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CLIENT
+  ADMIN
+}
+
+enum ProjectStatus {
+  AUDIT
+  IN_PROGRESS
+  DEPLOYED
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+}
+
+model User {
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         Role      @default(CLIENT)
+  company      String?
+  createdAt    DateTime  @default(now())
+  projects     Project[]
+
+  @@index([email])
+}
+
+model Project {
+  id           String        @id @default(cuid())
+  title        String
+  description  String
+  status       ProjectStatus @default(AUDIT)
+  progress     Int           @default(0)
+  deliverables Json          @default("[]")
+  userId       String
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([userId])
+}
+
+model LeadRequest {
+  id          String     @id @default(cuid())
+  fullName    String
+  email       String
+  company     String?
+  phone       String?
+  sector      String?
+  serviceType String?
+  budgetRange String?
+  message     String
+  status      LeadStatus @default(NEW)
+  createdAt   DateTime   @default(now())
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+model CaseStudy {
+  id         String  @id @default(cuid())
+  slug       String  @unique
+  title      String
+  clientName String
+  category   String
+  year       Int
+  summary    String
+  metrics    Json    @default("{}")
+  stack      String[]
+  liveUrl    String?
+  featured   Boolean @default(false)
+
+  @@index([category])
+}
+
+model AiTool {
+  id          String @id @default(cuid())
+  name        String
+  category    String
+  description String
+  pricing     String
+  url         String
+  tags        String[]
+
+  @@index([category])
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
+
+model LoginCode {
+  id        String   @id @default(cuid())
+  email     String
+  codeHash  String
+  expiresAt DateTime
+  attempts  Int      @default(0)
+  consumed  Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([email])
+  @@index([expiresAt])
+}

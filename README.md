@@ -107,4 +107,3 @@ npm run db:seed      # re-seed (idempotent)
 npm run db:migrate -- --name init   # migration versionnée initiale
 npm run lint         # ESLint
 ```
-# webgiverse
