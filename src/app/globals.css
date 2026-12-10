@@ -1,26 +1,222 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --surface: #f8fafc;
+  --surface-alt: #f1f5f9;
+  --foreground: #0f172a;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --electric: #1d4ed8;
+  --electric-hover: #1e40af;
+  --electric-soft: #dbeafe;
+  --violet: #5b21b6;
+  --violet-hover: #4c1d95;
+  --violet-soft: #ede9fe;
+  --navy: #172554;
+  --navy-deep: #0f172a;
+  --navy-foreground: #f8fafc;
+  --navy-muted: #94a3b8;
+  --success: #15803d;
+  --success-soft: #dcfce7;
+  --warning: #b45309;
+  --warning-soft: #fef3c7;
+}
+
+.dark {
+  --background: #090d16;
+  --surface: #0f172a;
+  --surface-alt: #172554;
+  --foreground: #f8fafc;
+  --muted: #94a3b8;
+  --line: #1e293b;
+  /* Accent en mode sombre : bleus clairs uniquement (blue-400/300) pour un
+     contraste AA/AAA sur fond bleu nuit — les blue-600/700/800 sont réservés
+     aux fonds de boutons pleins (texte blanc). */
+  --electric: #60a5fa;
+  --electric-hover: #93c5fd;
+  --electric-soft: #172554;
+  --violet: #c4b5fd;
+  --violet-hover: #a78bfa;
+  --violet-soft: #2e1065;
+  --navy: #172554;
+  --navy-deep: #0f172a;
+  --navy-foreground: #f8fafc;
+  --navy-muted: #94a3b8;
+  --success: #4ade80;
+  --success-soft: #14532d;
+  --warning: #fbbf24;
+  --warning-soft: #451a03;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-electric: var(--electric);
+  --color-electric-hover: var(--electric-hover);
+  --color-electric-soft: var(--electric-soft);
+  --color-violet: var(--violet);
+  --color-violet-hover: var(--violet-hover);
+  --color-violet-soft: var(--violet-soft);
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-navy-foreground: var(--navy-foreground);
+  --color-navy-muted: var(--navy-muted);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --font-display: var(--font-bricolage), "Segoe UI", sans-serif;
+  --font-sans: var(--font-inter), "Segoe UI", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--electric);
+  color: #ffffff;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 42s linear infinite;
+}
+
+@keyframes orbit-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-rotate-reverse {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.orbit-spin {
+  animation: orbit-rotate 36s linear infinite;
+}
+
+.orbit-spin-slow {
+  animation: orbit-rotate 52s linear infinite;
+}
+
+.orbit-spin-reverse {
+  animation: orbit-rotate-reverse 36s linear infinite;
+}
+
+.orbit-spin-reverse-slow {
+  animation: orbit-rotate-reverse 52s linear infinite;
+}
+
+@keyframes typing-bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-4px);
+  }
+}
+
+.typing-dot {
+  animation: typing-bounce 1.2s ease-in-out infinite;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .orbit-spin,
+  .orbit-spin-slow,
+  .orbit-spin-reverse,
+  .orbit-spin-reverse-slow,
+  .typing-dot,
+  .animate-pulse-soft {
+    animation: none;
+  }
+}
+
+/* Impression de la facture (aperçu PDF-style du Portail Client) :
+   seul le contenu de la facture reste visible à l'impression. */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .invoice-print,
+  .invoice-print * {
+    visibility: visible;
+  }
+
+  .invoice-print {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    background: #ffffff;
+    color: #0f172a;
+  }
+
+  .invoice-print .text-electric {
+    color: #1d4ed8 !important;
+  }
+
+  .invoice-print .text-muted {
+    color: #475569 !important;
+  }
+
+  .invoice-print .text-foreground {
+    color: #0f172a !important;
+  }
 }
