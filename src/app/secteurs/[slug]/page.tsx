@@ -95,7 +95,7 @@ export default async function SecteurPage({ params }: SecteurPageProps) {
             </h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-3">
               {secteur.kpis.map((kpi) => (
-                <div key={kpi} className="rounded-xl border border-[#1E293B] bg-surface px-5 py-4">
+                <div key={kpi} className="rounded-xl border border-[#1E293B] bg-navy-deep px-5 py-4">
                   <p className="font-display text-base font-bold leading-snug text-white">{kpi}</p>
                 </div>
               ))}
