@@ -66,7 +66,7 @@ export default async function ConnexionPage() {
               ))}
             </ul>
           </div>
-          <figure className="mt-10 rounded-2xl bg-surface p-6">
+          <figure className="mt-10 rounded-2xl border border-[#1E293B] bg-[#172554] p-6">
             <IconQuote className="h-5 w-5 text-electric" aria-hidden="true" />
             <blockquote className="mt-3 text-sm leading-relaxed text-white">
               « À chaque démo hebdomadaire, nous savions exactement où en était le projet. Livraison dans les temps,
