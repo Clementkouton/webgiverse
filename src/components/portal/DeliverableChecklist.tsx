@@ -93,7 +93,7 @@ export function DeliverableChecklist({ projectId, initial }: { projectId?: strin
                           type="button"
                           onClick={() => update(row.id, "validated")}
                           disabled={pending}
-                          className="inline-flex items-center gap-1.5 rounded-full bg-success px-3.5 py-1.5 text-xs font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-[#15803D] px-3.5 py-1.5 text-xs font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
                         >
                           <IconCircleCheck className="h-3.5 w-3.5" />
                           Valider en un clic
