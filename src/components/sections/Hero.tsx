@@ -48,8 +48,8 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="border-t border-line bg-surface py-5">
-        <div className="relative overflow-hidden">
+      <div className="w-full overflow-hidden border-t border-line bg-surface py-5">
+        <div className="relative w-full overflow-hidden">
           <div className="flex w-max animate-marquee gap-3 pr-3">
             {[...techStack, ...techStack].map((tech, index) => (
               <span

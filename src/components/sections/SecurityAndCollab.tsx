@@ -13,16 +13,16 @@ const pointIcons = [IconUsersGroup, IconShieldLock, IconDatabase, IconCode, Icon
 
 export function SecurityAndCollab() {
   return (
-    <section className="border-b border-line bg-navy-deep py-20 text-navy-foreground lg:py-24">
+    <section className="border-b border-line bg-slate-50 py-20 text-slate-900 dark:bg-[#090D16] dark:text-white lg:py-24">
       <div className="w-full max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-16">
         <div className="flex flex-col items-center text-center">
           <p className="font-display text-xs font-bold uppercase tracking-[0.2em] text-electric">
             Sécurité &amp; collaboration
           </p>
-          <h2 className="mt-3 max-w-2xl font-display text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl">
+          <h2 className="mt-3 max-w-2xl font-display text-3xl font-bold leading-tight tracking-tight text-slate-900 dark:text-white sm:text-4xl">
             Votre confiance est une infrastructure, pas une promesse.
           </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-navy-muted sm:text-lg">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
             Ingénierie de sécurité appliquée dès la première ligne de code : contrôle d&apos;accès, chiffrement,
             traçabilité et propriété totale de vos actifs.
           </p>
@@ -34,13 +34,13 @@ export function SecurityAndCollab() {
             return (
               <div
                 key={point.title}
-                className="rounded-2xl border border-[#1E293B] bg-surface p-6 transition-colors hover:border-electric"
+                className="rounded-2xl border border-slate-200 bg-white p-6 transition-colors hover:border-electric dark:border-slate-800 dark:bg-[#0F172A]"
               >
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-electric-soft text-electric">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-[#1D4ED8] dark:bg-blue-950 dark:text-blue-300">
                   <IconComponent className="h-5.5 w-5.5" />
                 </span>
-                <h3 className="mt-4 font-display text-lg font-bold text-white">{point.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-navy-muted">{point.description}</p>
+                <h3 className="mt-4 font-display text-lg font-bold text-slate-900 dark:text-white">{point.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{point.description}</p>
               </div>
             );
           })}

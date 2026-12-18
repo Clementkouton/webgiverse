@@ -28,7 +28,7 @@ export function CtaCard() {
             </Link>
             <Link
               href={`mailto:${siteConfig.email}`}
-              className="inline-flex items-center gap-2 rounded-full border border-[#1E293B] bg-surface px-7 py-3 text-sm font-semibold text-white transition-colors hover:border-electric"
+              className="inline-flex items-center gap-2 rounded-full border border-[#1E293B] bg-surface px-7 py-3 text-sm font-semibold text-foreground transition-colors hover:border-electric"
             >
               <IconMail className="h-4 w-4 text-electric" />
               {siteConfig.email}
