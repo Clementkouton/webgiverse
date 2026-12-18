@@ -150,10 +150,10 @@ export function LiveTaskDeck() {
   const allDone = tasks.every((task) => task.status === "done");
 
   return (
-    <section className="border-b border-line bg-surface py-20 lg:py-24">
+    <section className="overflow-hidden border-b border-line bg-surface py-20 lg:py-24">
       <div className="w-full max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-16">
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.25fr]">
-          <div>
+          <div className="min-w-0">
             <SectionHeading
               align="left"
               eyebrow="Live Task Deck"
@@ -192,7 +192,7 @@ export function LiveTaskDeck() {
             </Link>
           </div>
 
-          <div className="rounded-2xl border border-line bg-background shadow-sm">
+          <div className="min-w-0 rounded-2xl border border-line bg-background shadow-sm">
             <div className="flex items-center justify-between border-b border-line px-5 py-4">
               <div className="flex items-center gap-2.5">
                 <span className="relative flex h-2.5 w-2.5">
@@ -272,7 +272,7 @@ export function LiveTaskDeck() {
                         <button
                           type="button"
                           onClick={() => approve(index)}
-                          className="inline-flex items-center gap-1.5 rounded-full bg-violet px-4 py-1.5 text-xs font-bold text-white transition-colors hover:bg-violet-hover"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-[#5B21B6] px-4 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#4C1D95]"
                         >
                           <IconPlayerPlayFilled className="h-3.5 w-3.5" />
                           Approuver
