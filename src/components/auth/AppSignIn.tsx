@@ -7,8 +7,6 @@ import {
   IconLoader2,
   IconEye,
   IconEyeOff,
-  IconBrandGoogle,
-  IconBrandGithub,
   IconAlertTriangle,
   IconWand,
   IconKey,
@@ -42,9 +40,6 @@ const inputClass =
   "h-11 w-full rounded-xl border border-line bg-background px-4 text-sm text-foreground placeholder:text-muted focus:border-electric focus:outline-none focus:ring-2 focus:ring-electric-soft";
 
 const inputClassWithEye = `${inputClass} pr-11`;
-
-const ssoButtonClass =
-  "inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-line bg-surface text-sm font-semibold text-foreground opacity-60";
 
 const primaryButtonClass =
   "inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#1D4ED8] text-sm font-semibold text-white transition-colors hover:bg-[#1E40AF] disabled:opacity-60";
@@ -190,23 +185,6 @@ function LoginPanel({
 }) {
   return (
     <div className="mt-6">
-      <div className="mb-6 flex flex-col gap-3">
-        <button type="button" disabled className={ssoButtonClass} title="Bientôt disponible — en attendant, connectez-vous par email">
-          <IconBrandGoogle className="h-4.5 w-4.5" />
-          Continuer avec Google
-          <span className="ml-1 rounded-full bg-surface-alt px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-muted">
-            Bientôt
-          </span>
-        </button>
-        <button type="button" disabled className={ssoButtonClass} title="Bientôt disponible — en attendant, connectez-vous par email">
-          <IconBrandGithub className="h-4.5 w-4.5" />
-          Continuer avec GitHub
-          <span className="ml-1 rounded-full bg-surface-alt px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-muted">
-            Bientôt
-          </span>
-        </button>
-      </div>
-
       <div className="mb-5 grid grid-cols-2 gap-2 rounded-xl border border-line bg-surface p-1">
         <button
           type="button"
