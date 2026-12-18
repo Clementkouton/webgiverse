@@ -61,18 +61,20 @@ export default function RootLayout({
     <html
       lang="fr"
       suppressHydrationWarning
-      className="bg-white text-slate-900 dark:bg-[#090D16] dark:text-slate-50 transition-colors duration-200"
+      className="overflow-x-hidden bg-white text-slate-900 dark:bg-[#090D16] dark:text-slate-50 transition-colors duration-200"
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body
-        className={`${bricolage.variable} ${inter.variable} flex min-h-screen flex-col bg-white text-slate-900 dark:bg-[#090D16] dark:text-slate-50 transition-colors duration-200`}
+        className={`${bricolage.variable} ${inter.variable} flex min-h-screen flex-col overflow-x-hidden bg-white text-slate-900 dark:bg-[#090D16] dark:text-slate-50 transition-colors duration-200`}
       >
         <ThemeProvider>
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
+          <div className="flex min-h-screen w-full flex-col overflow-x-hidden">
+            <Navbar />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </div>
         </ThemeProvider>
       </body>
     </html>

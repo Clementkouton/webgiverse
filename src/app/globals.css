@@ -80,6 +80,14 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Anti-débordement horizontal global : aucun élément (Marquee, LiveTaskDeck,
+   IntegrationOrbits) ne doit forcer la page au-delà de la largeur de l'écran. */
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
 body {
   background-color: var(--background);
   color: var(--foreground);

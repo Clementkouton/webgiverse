@@ -66,7 +66,7 @@ export default function ContactPage() {
                 <ol className="mt-5 space-y-4">
                   {workSteps.map((step) => (
                     <li key={step.number} className="flex gap-3.5">
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-violet font-display text-xs font-bold text-white">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#5B21B6] font-display text-xs font-bold text-white">
                         {step.number}
                       </span>
                       <div>
