@@ -477,7 +477,7 @@ export const techStack: string[] = [
   "Claude",
   "n8n",
   "WhatsApp API",
-  "Docker",
+  "Neon PostgreSQL",
   "Vercel",
 ];
 

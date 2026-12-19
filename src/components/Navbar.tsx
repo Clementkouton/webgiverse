@@ -138,7 +138,7 @@ export function Navbar() {
           <WebgiverseLogo size={36} withText />
         </Link>
 
-        <div className="hidden items-center gap-1 lg:flex">
+        <div className="hidden items-center gap-1 xl:flex">
           {menuKeys.map((group) => (
             <div
               key={group.key}
@@ -182,7 +182,7 @@ export function Navbar() {
                   (fonctionne même avant l'hydratation React)
                 - `block!` → affiché par l'état JS (clic, clavier) tant qu'openMenu correspond
                 Le conteneur inclut l'espace bouton→panneau (pt-2.5) : aucune zone morte.
-                Services aligné à gauche du bouton pour rester dans le viewport dès 1024 px.
+                Services aligné à gauche du bouton pour rester dans le viewport dès 1280 px.
               */}
               <div
                 className={`absolute top-full z-50 hidden pt-2.5 group-hover:block ${
@@ -292,18 +292,18 @@ export function Navbar() {
           ))}
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-2.5">
           <ThemeToggle />
           <Link
             href="/espace-client/connexion"
-            className="hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-surface px-3.5 py-2 text-sm font-medium text-foreground transition-colors hover:border-electric hover:text-electric md:inline-flex"
+            className="hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-surface px-3.5 py-2 text-sm font-medium text-foreground transition-colors hover:border-electric hover:text-electric xl:inline-flex"
           >
             <IconUserCircle className="h-4 w-4" />
             Espace Client
           </Link>
           <Link
             href="/contact"
-            className="hidden items-center gap-1.5 whitespace-nowrap rounded-full bg-[#1D4ED8] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#1E40AF] sm:inline-flex"
+            className="hidden items-center gap-1.5 whitespace-nowrap rounded-full bg-[#1D4ED8] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#1E40AF] xl:inline-flex"
           >
             {siteConfig.cta.primary}
             <IconArrowRight className="h-4 w-4" />
@@ -313,7 +313,7 @@ export function Navbar() {
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={mobileOpen ? "Fermer le menu" : "Ouvrir le menu"}
             aria-expanded={mobileOpen}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-foreground lg:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-foreground xl:hidden"
           >
             {mobileOpen ? <IconX className="h-5 w-5" /> : <IconMenu2 className="h-5 w-5" />}
           </button>
@@ -321,7 +321,7 @@ export function Navbar() {
       </nav>
 
       {mobileOpen ? (
-        <div className="border-t border-line bg-background lg:hidden">
+        <div className="border-t border-line bg-background xl:hidden">
           <div className="max-h-[calc(100vh-4rem)] overflow-y-auto px-4 py-4 sm:px-6">
             {menuKeys.map((group) => (
               <div key={group.key} className="border-b border-line py-2">
@@ -343,7 +343,7 @@ export function Navbar() {
                     {group.key === "services"
                       ? services.map((service) => (
                           <li key={service.slug}>
-                            <Link href={`/services/${service.slug}`} className="block whitespace-nowrap rounded-lg px-3 py-2 text-sm text-muted hover:bg-surface hover:text-foreground">
+                            <Link href={`/services/${service.slug}`} className="block rounded-lg px-3 py-2 text-sm text-muted hover:bg-surface hover:text-foreground">
                               {service.name}
                             </Link>
                           </li>
@@ -361,7 +361,7 @@ export function Navbar() {
                     {group.key === "secteurs"
                       ? secteurs.map((secteur) => (
                           <li key={secteur.slug}>
-                            <Link href={`/secteurs/${secteur.slug}`} className="block whitespace-nowrap rounded-lg px-3 py-2 text-sm text-muted hover:bg-surface hover:text-foreground">
+                            <Link href={`/secteurs/${secteur.slug}`} className="block rounded-lg px-3 py-2 text-sm text-muted hover:bg-surface hover:text-foreground">
                               {secteur.name}
                             </Link>
                           </li>
