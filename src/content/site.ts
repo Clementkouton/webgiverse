@@ -5,6 +5,11 @@ export * from "./serviceDetails";
 export * from "./details";
 export * from "./playbooks";
 
+/* Numéro de téléphone / WhatsApp public : configurable via NEXT_PUBLIC_CONTACT_PHONE.
+   Tant que la variable n'est pas définie, la ligne téléphone du pied de page est
+   masquée automatiquement (Footer) et omise des données structurées (seo.ts). */
+const contactPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE ?? "";
+
 export const siteConfig = {
   name: "Webgiverse",
   legalName: "Webgiverse SARL",
@@ -13,7 +18,7 @@ export const siteConfig = {
   description:
     "Webgiverse conçoit les assistants IA, les automatisations et les plateformes web qui travaillent pour votre entreprise 24h/24. Audit, développement, déploiement et portail client dédié.",
   email: "contact@webgiverse.com",
-  phone: "+229 01 00 00 00 00",
+  phone: contactPhone,
   cities: ["Cotonou", "Abomey-Calavi", "Lokossa"],
   coverage: "Bénin — Remote international & local",
   founder: {

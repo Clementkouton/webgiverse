@@ -10,6 +10,7 @@ import {
   IconChevronDown,
 } from "@tabler/icons-react";
 import { services, servicePricing, serviceDetails } from "@/content/site";
+import { buildMetadata, faqJsonLd, jsonLdString } from "@/lib/seo";
 import { PageHero } from "@/components/PageHero";
 import { ServiceIcon } from "@/components/icons";
 import { CtaCard } from "@/components/sections/CtaCard";
@@ -28,10 +29,11 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   if (!service) {
     return { title: "Service introuvable" };
   }
-  return {
+  return buildMetadata({
     title: service.name,
     description: service.description,
-  };
+    path: `/services/${service.slug}`,
+  });
 }
 
 export default async function ServicePage({ params }: ServicePageProps) {
@@ -48,6 +50,14 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
   return (
     <>
+      {/* FAQPage JSON-LD (skill seo-nextjs §4) : questions/réponses réellement
+          affichées plus bas dans la page — données internes (serviceDetails). */}
+      {details ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd(details.faq)) }}
+        />
+      ) : null}
       <PageHero
         eyebrow="Service"
         title={service.name}

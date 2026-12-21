@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { IconArrowLeft, IconArrowRight, IconClock, IconGauge } from "@tabler/icons-react";
 import { playbooks } from "@/content/site";
+import { buildMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/PageHero";
 import { CtaCard } from "@/components/sections/CtaCard";
 
@@ -20,10 +21,11 @@ export async function generateMetadata({ params }: PlaybookPageProps): Promise<M
   if (!playbook) {
     return { title: "Playbook introuvable" };
   }
-  return {
+  return buildMetadata({
     title: playbook.title,
     description: playbook.description,
-  };
+    path: `/ressources/playbooks/${playbook.slug}`,
+  });
 }
 
 export default async function PlaybookPage({ params }: PlaybookPageProps) {

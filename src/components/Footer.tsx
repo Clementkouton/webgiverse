@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { IconMail, IconPhone, IconMapPin, IconExternalLink } from "@tabler/icons-react";
+import { IconMail, IconPhone, IconMapPin, IconExternalLink, IconBrandWhatsapp } from "@tabler/icons-react";
 import { navGroups, secteurs, siteConfig } from "@/content/site";
 import { WebgiverseLogo } from "@/components/WebgiverseLogo";
 
@@ -114,12 +114,29 @@ export function Footer() {
                   {siteConfig.email}
                 </a>
               </li>
-              <li className="flex items-start gap-2.5">
-                <IconPhone className="mt-0.5 h-4 w-4 shrink-0 text-electric" />
-                <a href={`tel:${siteConfig.phone.replace(/\s/g, "")}`} className="text-sm text-navy-muted transition-colors hover:text-white">
-                  {siteConfig.phone}
-                </a>
-              </li>
+              {siteConfig.phone ? (
+                <li className="flex items-start gap-2.5">
+                  <IconPhone className="mt-0.5 h-4 w-4 shrink-0 text-electric" />
+                  <span className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+                    <a
+                      href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}
+                      className="text-sm text-navy-muted transition-colors hover:text-white"
+                    >
+                      {siteConfig.phone}
+                    </a>
+                    <a
+                      href={`https://wa.me/${siteConfig.phone.replace(/[^0-9]/g, "")}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Contacter Webgiverse sur WhatsApp"
+                      className="inline-flex items-center gap-1 text-sm text-navy-muted transition-colors hover:text-white"
+                    >
+                      <IconBrandWhatsapp className="h-4 w-4" />
+                      WhatsApp
+                    </a>
+                  </span>
+                </li>
+              ) : null}
               <li className="flex items-start gap-2.5">
                 <IconMapPin className="mt-0.5 h-4 w-4 shrink-0 text-electric" />
                 <span className="text-sm text-navy-muted">

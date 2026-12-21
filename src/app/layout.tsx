@@ -3,8 +3,7 @@ import { Bricolage_Grotesque, Inter } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/content/site";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
+import { SiteChrome } from "@/components/SiteChrome";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -70,11 +69,7 @@ export default function RootLayout({
         className={`${bricolage.variable} ${inter.variable} flex min-h-screen flex-col overflow-x-hidden bg-white text-slate-900 dark:bg-[#090D16] dark:text-slate-50 transition-colors duration-200`}
       >
         <ThemeProvider>
-          <div className="flex min-h-screen w-full flex-col overflow-x-hidden">
-            <Navbar />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </div>
+          <SiteChrome>{children}</SiteChrome>
         </ThemeProvider>
       </body>
     </html>

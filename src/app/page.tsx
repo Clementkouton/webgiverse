@@ -11,10 +11,22 @@ import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { PricingPlans, Guarantees } from "@/components/sections/OffersSections";
 import { CtaCard } from "@/components/sections/CtaCard";
+import { faq } from "@/content/site";
+import { faqJsonLd, jsonLdString, organizationJsonLd } from "@/lib/seo";
 
 export default function HomePage() {
   return (
     <>
+      {/* JSON-LD (skill seo-nextjs §4) : Organization + ProfessionalService + FAQPage.
+          Données 100 % internes (src/content) — jamais d'entrée utilisateur. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(organizationJsonLd()) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd(faq)) }}
+      />
       <Hero />
       <Guarantees />
       <LiveTaskDeck />

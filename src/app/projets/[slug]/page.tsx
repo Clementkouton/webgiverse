@@ -13,6 +13,7 @@ import {
   IconApi,
 } from "@tabler/icons-react";
 import { caseStudies } from "@/content/site";
+import { buildMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/PageHero";
 import { ProjectPreview } from "@/components/case-studies/ProjectPreview";
 import { CtaCard } from "@/components/sections/CtaCard";
@@ -31,10 +32,11 @@ export async function generateMetadata({ params }: CaseStudyPageProps): Promise<
   if (!study) {
     return { title: "Étude de cas introuvable" };
   }
-  return {
+  return buildMetadata({
     title: study.title,
     description: study.summary,
-  };
+    path: `/projets/${study.slug}`,
+  });
 }
 
 export default async function CaseStudyPage({ params }: CaseStudyPageProps) {

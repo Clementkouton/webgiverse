@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { IconCopy, IconRefresh, IconCircleCheck, IconBell } from "@tabler/icons-react";
+import { IconCopy, IconRefresh, IconCircleCheck, IconBell, IconSun, IconMoon } from "@tabler/icons-react";
+import { useTheme } from "@/components/ThemeProvider";
 import { useActionState } from "react";
 import { updateProfile, initialPortalActionResult } from "@/actions/portal";
 
 /* Paramètres du compte : profil entreprise (persisté en base via action serveur),
-   clé API webhook (démo) et préférences de notification (localStorage). */
+   clé API webhook (démo), préférences d'affichage (thème clair/sombre via
+   ThemeProvider) et préférences de notification (localStorage). */
 
 const prefLabels: { key: string; label: string; detail: string }[] = [
   { key: "demos", label: "Démos hebdomadaires", detail: "Rappel avant chaque démo du jeudi" },
@@ -35,6 +37,7 @@ export function SettingsPortal({ defaultName, defaultCompany, defaultEmail }: { 
   const [keyRevealed, setKeyRevealed] = useState(false);
   const [copied, setCopied] = useState(false);
   const [prefs, setPrefs] = useState<Prefs>({ demos: true, runFailures: true, invoices: true, monthlyReport: false });
+  const { theme, setTheme } = useTheme();
 
   useEffect(() => {
     setPrefs(loadPrefs());
@@ -162,6 +165,51 @@ export function SettingsPortal({ defaultName, defaultCompany, defaultEmail }: { 
           >
             <IconRefresh className="h-3.5 w-3.5" />
             Régénérer
+          </button>
+        </div>
+      </div>
+
+      {/* Préférences d'affichage : sélecteur de thème (aplats via tokens — skill design-webgiverse) */}
+      <div className="rounded-2xl border border-line bg-background p-6">
+        <h2 className="flex items-center gap-2 font-display text-base font-bold text-foreground">
+          <IconSun className="h-5 w-5 text-electric" />
+          Préférences d&apos;affichage
+        </h2>
+        <p className="mt-1 text-xs text-muted">
+          Changez de thème directement ici ou depuis la barre supérieure — votre choix est mémorisé sur cet appareil.
+        </p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <button
+            type="button"
+            onClick={() => setTheme("light")}
+            aria-pressed={theme === "light"}
+            className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-left transition-colors ${
+              theme === "light" ? "border-electric bg-electric-soft" : "border-line bg-surface hover:border-electric"
+            }`}
+          >
+            <IconSun className={`h-5 w-5 shrink-0 ${theme === "light" ? "text-electric" : "text-muted"}`} />
+            <span className="min-w-0">
+              <span className={`block text-sm font-semibold ${theme === "light" ? "text-electric" : "text-foreground"}`}>
+                Mode Clair
+              </span>
+              <span className="mt-0.5 block text-xs text-muted">Fond blanc, lisible en plein jour</span>
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setTheme("dark")}
+            aria-pressed={theme === "dark"}
+            className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-left transition-colors ${
+              theme === "dark" ? "border-electric bg-electric-soft" : "border-line bg-surface hover:border-electric"
+            }`}
+          >
+            <IconMoon className={`h-5 w-5 shrink-0 ${theme === "dark" ? "text-electric" : "text-muted"}`} />
+            <span className="min-w-0">
+              <span className={`block text-sm font-semibold ${theme === "dark" ? "text-electric" : "text-foreground"}`}>
+                Mode Sombre
+              </span>
+              <span className="mt-0.5 block text-xs text-muted">Fond bleu nuit, confortable le soir</span>
+            </span>
           </button>
         </div>
       </div>

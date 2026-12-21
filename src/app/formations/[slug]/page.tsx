@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { IconCircleCheck, IconClock, IconMapPin, IconUsers, IconGauge } from "@tabler/icons-react";
 import { formations, formationPricing, formationDetails } from "@/content/site";
+import { buildMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/PageHero";
 import { CtaCard } from "@/components/sections/CtaCard";
 
@@ -19,10 +20,11 @@ export async function generateMetadata({ params }: FormationPageProps): Promise<
   if (!formation) {
     return { title: "Formation introuvable" };
   }
-  return {
+  return buildMetadata({
     title: formation.title,
     description: formation.description,
-  };
+    path: `/formations/${formation.slug}`,
+  });
 }
 
 export default async function FormationPage({ params }: FormationPageProps) {

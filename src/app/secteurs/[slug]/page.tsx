@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { IconAlertTriangle, IconBulb, IconTrendingUp, IconArrowRight, IconShieldLock, IconTargetArrow } from "@tabler/icons-react";
 import { secteurs, caseStudies, secteurDetails, type CaseStudy } from "@/content/site";
+import { buildMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/PageHero";
 import { CtaCard } from "@/components/sections/CtaCard";
 
@@ -28,10 +29,11 @@ export async function generateMetadata({ params }: SecteurPageProps): Promise<Me
   if (!secteur) {
     return { title: "Secteur introuvable" };
   }
-  return {
+  return buildMetadata({
     title: `${secteur.name} — Solutions IA et web`,
     description: secteur.description,
-  };
+    path: `/secteurs/${secteur.slug}`,
+  });
 }
 
 export default async function SecteurPage({ params }: SecteurPageProps) {
